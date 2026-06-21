@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李沛軒 Pei Hsuan-Lee | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 全域樣式設定 */
+        :root {
+            --primary-color: #6ea8e2;
+            --accent-color: #49a5c6; 
+            --bg-light: #fbf7da;
+            --text-dark: #659223;
+            --text-muted: #5793e2;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Noto Sans TC', sans-serif;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        a {
+            text-transform: none;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 導覽列 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 主視覺橫幅 - 修改為滿版容器設定 */
+        #hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 封面花朵圖片的滿版專屬樣式 */
+        .hero-flower {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 關鍵：讓花朵完美填滿螢幕且不變形 */
+            object-position: center; /* 如果花朵想對齊別的位置可以改成 top, bottom 等 */
+            display: block;
+            animation: fadeIn ease 1.5s;
+        }
+
+        /* 修改往下捲動箭頭：絕對定位於滿版畫面底部 */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        /* 提升箭頭在滿版圖上的可讀性 */
+        .scroll-down a {
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: color 0.3s;
+        }
+
+        .scroll-down a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 關於我 */
+        #about {
+            padding: 100px 10%;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .about-text {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .about-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .about-text h3 {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .about-img {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* 個人照優化樣式 */
+        .about-img img {
+            width: 320px;
+            height: 320px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* 作品集區塊 */
+        #portfolio {
+            padding: 100px 10%;
+            background-color: var(--bg-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        /* 分類篩選按鈕 */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-buttons button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all var(--transition-speed);
+        }
+
+        .filter-buttons button.active, .filter-buttons button:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+        }
+
+        /* 作品網格 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background-color: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            cursor: pointer;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .portfolio-img {
+            height: 220px;
+            background-color: #ddd;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-speed);
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info .category {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* 聯絡我 */
+        #contact {
+            padding: 100px 10%;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-method {
+            font-size: 1.1rem;
+        }
+
+        .contact-method i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        /* 滿版高質感作品詳情頁樣式 */
+        #project-detail-view {
+            display: none; 
+            background-color: #fcfcfc;
+            min-height: 100vh;
+            padding-top: 100px; 
+        }
+
+        .detail-container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px 80px 20px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: #777;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: color var(--transition-speed);
+            font-weight: 500;
+        }
+
+        .back-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .detail-category {
+            color: var(--accent-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .detail-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 25px 0;
+            color: var(--primary-color);
+        }
+
+        .detail-description {
+            font-size: 1.05rem;
+            color: #555;
+            white-space: pre-line;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .gallery-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 50px 0 20px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eee;
+            color: var(--primary-color);
+        }
+
+        .detail-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .detail-img-wrapper {
+            width: 100%;
+            background-color: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .detail-img-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .detail-action-area {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .btn-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: #fff;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: background var(--transition-speed);
+        }
+
+        .btn-link:hover {
+            background-color: #1a252f;
+        }
+
+        /* 動畫效果 */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* 響應式斷點設計 */
+        @media (max-width: 768px) {
+            header { padding: 20px 5%; }
+            #about { flex-direction: column; padding: 60px 5%; }
+            .about-text { padding-right: 0; margin-bottom: 40px; }
+            #portfolio { padding: 60px 5%; }
+            .about-img img { width: 260px; height: 260px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PEI HSUAN.</div>
+        <ul class="nav-links">
+            <li><a href="#hero" onclick="closeProjectDetail()">首頁</a></li>
+            <li><a href="#about" onclick="closeProjectDetail()">關於我</a></li>
+            <li><a href="#portfolio" onclick="closeProjectDetail()">精選作品</a></li>
+            <li><a href="#contact" onclick="closeProjectDetail()">聯絡方式</a></li>
+        </ul>
+    </header>
+
+    <div id="main-content-wrapper">
+        <section id="hero">
+            <img src="cover-flower.png" alt="Pei Hsuan Portfolio Cover" class="hero-flower" onerror="this.src='https://via.placeholder.com/1920x1080?text=Portfolio+Cover'">
+            <div class="scroll-down">
+                <a href="#about"><i class="fa-solid fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="about-text">
+                <h2>關於我</h2>
+                <h3>李沛軒 Pei Hsuan-Lee</h3>
+                <p>元智大學 資訊傳播學系設計組</p>
+                <p style="margin-top: 15px; color: var(--text-muted);">
+                   對我來說世界就像一座充滿驚喜的遊樂園，喜歡透過觀察生活將靈感轉化成創作，不管是色彩碰撞的平面設計、抓取情感的影像紀錄。
+                </p>
+            </div>
+            <div class="about-img">
+                <img src="images/me.jpg" alt="李沛軒">
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <h2 class="section-title">精選作品</h2>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">全部作品</button>
+                <button class="filter-btn" data-filter="visual">視覺設計</button>
+                <button class="filter-btn" data-filter="product">周邊產品設計</button>
+                <button class="filter-btn" data-filter="animation">動畫角色設計</button>
+                <button class="filter-btn" data-filter="video">影像作品</button>
+            </div>
+
+            <div class="portfolio-grid">
+                
+                <div class="portfolio-item" data-category="visual" onclick="showProjectDetail('krispy-kreme')">
+                    <div class="portfolio-img">
+                        <img src="images/1x/工作區域 75.png" alt="Krispy Kreme 重構" onerror="this.src='https://via.placeholder.com/400x300?text=Krispy+Kreme'">
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="category">視覺設計</div>
+                        <h3>經典品牌視覺重構——Krispy Kreme</h3>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="visual" onclick="showProjectDetail('chun-fu')">
+                    <div class="portfolio-img">
+                        <img src="images/1x/工作區域 79.png" alt="春福系列" onerror="this.src='https://via.placeholder.com/400x300?text=春福系列'">
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="category">視覺設計</div>
+                        <h3>傳統節慶圖騰之現代轉譯——春福系列</h3>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="product" onclick="showProjectDetail('yzuic-calendar')">
+                    <div class="portfolio-img">
+                        <img src="images/1x/工作區域 71.png" alt="YZUIC 月曆" onerror="this.src='https://via.placeholder.com/400x300?text=YZUIC+創意月曆'">
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="category">周邊產品設計</div>
+                        <h3>YZUIC 創意校園月曆</h3>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="product" onclick="showProjectDetail('krispy-goods')">
+                    <div class="portfolio-img">
+                        <img src="images/1x/工作區域 82.png" alt="Krispy Kreme 周邊" onerror="this.src='https://via.placeholder.com/400x300?text=Krispy+Kreme+周邊'">
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="category">周邊產品設計</div>
+                        <h3>Krispy Kreme 系列周邊</h3>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="product" onclick="showProjectDetail('digital-zoo')">
+                    <div class="portfolio-img">
+                        <img src="images/1x/工作區域 72.png" alt="數字動物園" onerror="this.src='https://via.placeholder.com/400x300?text=數字動物園卡牌'">
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="category">周邊產品設計</div>
+                        <h3>數字動物園遊戲卡牌</h3>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="animation" onclick="showProjectDetail('hunter-bear')">
+                    <div class="portfolio-img">
+                        <img src="images/1x/工作區域 88.png" alt="獵人與熊" onerror="this.src='https://via.placeholder.com/400x300?text=獵人與熊'">
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="category">動畫角色設計</div>
+                        <h3>《獵人與熊》角色與精彩片段</h3>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" data-category="video" onclick="showProjectDetail('video-project-1')">
+                    <div class="portfolio-img">
+                        <img src="images/1x/工作區域 92.png" alt="影像作品展示" onerror="this.src='https://via.placeholder.com/400x300?text=Video+Project+Image'">
+                    </div>
+                    <div class="portfolio-info">
+                        <div class="category">影像作品</div>
+                        <h3>精選動態影像與剪輯作品</h3>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>聯絡我</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">歡迎任何設計合作提案或交流！</p>
+            <div class="contact-info">
+                <div class="contact-method">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>0905-329-202</span>
+                </div>
+                <div class="contact-method">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span><a href="mailto:shuanlee524@gmail.com">shuanlee524@gmail.com</a></span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="project-detail-view">
+        <div class="detail-container">
+            <div class="back-btn" onclick="closeProjectDetail()"><i class="fa-solid fa-arrow-left"></i> 返回作品集</div>
+            <div class="detail-category" id="txt-category">分類</div>
+            <h1 class="detail-title" id="txt-title">作品標題</h1>
+            <div class="detail-description" id="txt-desc">詳細敘述</div>
+            
+            <div class="gallery-title"><i class="fa-regular fa-images"></i> 設計作品與細節展示</div>
+            <div class="detail-gallery" id="img-gallery-box">
+                </div>
+
+            <div class="detail-action-area" id="video-btn-box">
+                </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 李沛軒 Pei Hsuan-Lee. All Rights Reserved. Designed for Web Portfolio.</p>
+    </footer>
+
+    <script>
+        // 1. 作品集分類動態篩選功能
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 2. 作品細節資料庫
+        const projectData = {
+            'krispy-kreme': {
+                title: '經典品牌視覺重構——Krispy Kreme',
+                category: '視覺設計',
+                desc: '以 Krispy Kreme 早期經典標誌作為核心。\n將甜甜圈的圓潤輪廓結合「∞」無限的符號，傳遞概念無限甜蜜、持續分享。\n配色則延續了 Krispy Kreme 品牌標誌性的紅色與綠色，旨在喚起消費者對品牌初心。',
+                images: [
+                    'images/1x/工作區域 76.png',
+                    'images/1x/工作區域 78.png',
+    
+                ],
+                placeholders: ['Krispy+Kreme+1', 'Krispy+Kreme+2', 'Krispy+Kreme+3', 'Krispy+Kreme+4'],
+                link: ''
+            },
+            'chun-fu': {
+                title: '傳統節慶圖騰之現代轉譯——春福系列',
+                category: '視覺設計',
+                desc: '將傳統過年、節慶的繁複圖騰進行精簡與現代化幾何轉譯，保留充滿福氣與春意的色彩，使其融入現代生活與商業視覺載體。',
+                images: [
+                    'images/1x/工作區域 81.png',
+                    'images/chun_fu_detail1.jpg',
+                    'images/chun_fu_detail2.jpg'
+                ],
+                placeholders: ['春福系列+1', '春福系列+2', '春福系列+3'],
+                link: ''
+            },
+            // 詳細資料設定：點進去後依序呈現 工作區域 70 與 工作區域 68
+            'yzuic-calendar': {
+                title: 'YZUIC 創意校園月曆',
+                category: '周邊產品設計',
+                desc: '【1-12月的月曆設計】\n結合校園特色與創意視覺，記錄下專屬於校園生活的精彩月份。',
+                images: [
+                    'images/1x/工作區域 70.png',
+                    'images/1x/工作區域 68.png'
+                ],
+                placeholders: ['工作區域 70', '工作區域 68'],
+                link: ''
+            },
+            'krispy-goods': {
+                title: 'Krispy Kreme 系列周邊設計',
+                category: '周邊產品設計',
+                desc: '享受甜點是一種生活儀式。想把這份美好傳遞在每個人手中。\n名片設計採用餐盤與刀叉結合餐墊經典的格紋圖案。\n將「用餐情境」融入「聯繫媒介」，建立一個溫馨、專業的品牌聯想，並延伸出一系列精緻的菜單與店內周邊。',
+                images: [
+                    'images/1x/工作區域 83.png',
+                    'images/1x/工作區域 85.png',
+                    'images/1x/工作區域 86.png'
+                ],
+                placeholders: ['周邊+1', '周邊+2', '周邊+3'],
+                link: ''
+            },
+            'digital-zoo': {
+                title: '數字動物園遊戲卡牌',
+                category: '周邊產品設計',
+                desc: '以趣味的數字化動物角色作為核心（如雲朵泡泡犬、飛耳小象等），延伸開發設計成具備收藏與遊玩價值的專業桌遊牌卡。',
+                images: [
+                    'images/1x/工作區域 74.png',
+                    
+                ],
+                placeholders: ['卡牌+1', '卡牌+2', '卡牌+3'],
+                link: ''
+            },
+            'hunter-bear': {
+                title: '《獵人與熊》動畫角色設計',
+                category: '動畫角色設計',
+                desc: '【角色設定詳細剖析】\n■ 獵人：身形粗獷，中年男性，鬍鬚拉雜，穿著單薄。\n■ 熊：體型龐大、毛髮厚重，造型採擬人化表現。\n展現完整的動態分鏡與視覺流暢度。',
+                images: [
+                    'images/1x/工作區域 90.png',
+                    'images/1x/工作區域 91.png',
+                    'images/hunter_bear_ch2.jpg'
+                ],
+                placeholders: ['獵人與熊+1', '獵人與熊+2', '獵人與熊+3'],
+                link: ''
+            },
+            'video-project-1': {
+                title: '剪輯作品',
+                category: '影像作品',
+                desc: '多媒體影像創作。包含動態影像（Motion Graphics）視覺編排、短片剪輯。\n點擊下方按鈕即可前往觀看完整高清影片頁面。',
+                images: [
+                    'images/1x/工作區域 94.png'
+                ],
+                placeholders: ['Video+1'],
+                link: 'https://youtu.be/9odq4tpjjo0?si=-eudVVak020fkvMv' 
+            }
+        };
+
+        // 3. 核心切換邏輯：顯示詳情頁
+        function showProjectDetail(projectId) {
+            const data = projectData[projectId];
+            if (!data) return;
+
+            document.getElementById('txt-category').innerText = data.category;
+            document.getElementById('txt-title').innerText = data.title;
+            document.getElementById('txt-desc').innerText = data.desc;
+
+            const galleryBox = document.getElementById('img-gallery-box');
+            galleryBox.innerHTML = ''; 
+            
+            data.images.forEach((imgUrl, index) => {
+                const placeholderText = data.placeholders && data.placeholders[index] ? data.placeholders[index] : 'Project+Image';
+                const wrapper = document.createElement('div');
+                wrapper.className = 'detail-img-wrapper';
+                wrapper.innerHTML = `<img src="${imgUrl}" alt="設計圖-${index+1}" onerror="this.src='https://via.placeholder.com/900x600?text=${placeholderText}'">`;
+                galleryBox.appendChild(wrapper);
+            });
+
+            const videoBox = document.getElementById('video-btn-box');
+            videoBox.innerHTML = '';
+            if (data.link && data.link !== '') {
+                videoBox.innerHTML = `<a href="${data.link}" target="_blank" class="btn-link">觀看線上作品/影片 <i class="fa-solid fa-external-link-alt"></i></a>`;
+            }
+
+            document.getElementById('main-content-wrapper').style.display = 'none';
+            document.getElementById('project-detail-view').style.display = 'block';
+
+            window.scrollTo(0, 0);
+        }
+
+        // 4. 關閉詳情頁
+        function closeProjectDetail() {
+            document.getElementById('project-detail-view').style.display = 'none';
+            document.getElementById('main-content-wrapper').style.display = 'block';
+            
+            document.getElementById('portfolio').scrollIntoView();
+        }
+    </script>
+</body>
+</html>
